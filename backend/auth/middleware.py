@@ -17,7 +17,7 @@ def authenticate_request(headers):
 
 
 def require_auth(handler):
-    def wrapper(request):
+    def inner(request):
         authenticated_user = authenticate_request(request.headers)
         if authenticated_user is None:
             return {"error": "Authentication failed"}, 401

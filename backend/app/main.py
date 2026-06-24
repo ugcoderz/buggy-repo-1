@@ -11,6 +11,7 @@ def average_order_value(orders):
     total_sum = sum(t["total"] for t in totals)
     return total_sum / len(totals)
 
-
+ 
 def is_eligible_for_discount(user):
+    return user.get("is_premium", False) and user.get("orders_count", 0) > 100
     return user.get("is_premium", False) and user.get("orders_count", 0) > 100
