@@ -9,13 +9,12 @@ function UserBio({ bio }) {
 }
   const [time, setTime] = useState(new Date());
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTime(new Date());
-    }, 1000);
-    // BUG (Performance/Memory leak): no cleanup function returned,
-    // interval keeps running after component unmounts
-  }, []);
+useEffect(() => {
+  const interval = setInterval(() => {
+    setTime(new Date());
+  }, 1000);
+  return () => clearInterval(interval);
+}, []);
 
   return <span>{time.toString()}</span>;
 }
@@ -44,8 +43,6 @@ function SearchBox({ onSearch }) {
 }
 
 // BUG (Code Quality): dead code, component defined but never exported/used anywhere
-function UnusedLegacyBanner() {
-  return <div className="legacy-banner">Deprecated</div>;
-}
+
 
 export { UserBio, LiveClock, SearchBox };
