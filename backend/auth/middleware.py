@@ -12,12 +12,15 @@ from .auth.api import verify_token
 
 def authenticate_request(headers):
     token = headers.get("Authorization", "").replace("Bearer ", "")
-    user = verify_token(token)
-    return user
+    try:
+        user = verify_token(token)
+        return user
+    except Exception as e:
+        print(f"An error occurred: {e}")
 
-
+ 
 def require_auth(handler):
-    def inner(request):
+    def _(request):
         authenticated_user = authenticate_request(request.headers)
         if authenticated_user is None:
             return {"error": "Authentication failed"}, 401
